@@ -6,6 +6,10 @@ This ETL component extracts login information from access logs and loads them in
 
 We chose to use Go to take advantage of routines and channels. As each line of the input file is ingested by the read routine, it is transformed into a struct with the necessary attributes for insertion into the logs table. The struct is then handed through a channel to an insert routine. Loading is a batch process that occurs once per night as a scheduled job.
 
+## Docker
+
+Automated builds are available on [Docker Hub](https://hub.docker.com/repository/docker/ethanrusz/tmc-etl), and are pulled automatically when using [`docker-compose.yml`](https://github.com/too-many-cookies/orchestration/blob/main/docker-compose.yml).
+
 ## Setup
 
 ### Input formatting
@@ -26,7 +30,7 @@ Oct 09 19:18:10 debian sshd[12345]: pam_unix(sshd:session): session opened for u
 
 ### Environment variables
 
-Environment variables containing the database credentials and log file information must be passed to this container during the Docker Compose startup process as defined in `docker-compose.yml`.
+Environment variables containing the database credentials and log file information must be passed to this container during the Docker Compose startup process as defined in [`docker-compose.yml`](https://github.com/too-many-cookies/orchestration/blob/main/docker-compose.yml).
 
 **Example**
 ```yml
