@@ -8,7 +8,7 @@ We chose to use Go to take advantage of routines and channels. As each line of t
 
 ## Docker
 
-Automated builds are available on [Docker Hub](https://hub.docker.com/repository/docker/ethanrusz/tmc-etl), and are pulled automatically when using [`docker-compose.yml`](https://github.com/too-many-cookies/orchestration/blob/main/docker-compose.yml).
+Automated builds are available on [Docker Hub](https://hub.docker.com/repository/docker/ethanrusz/tmc-etl) and are pulled automatically when using [`docker-compose.yml`](https://github.com/too-many-cookies/orchestration/blob/main/docker-compose.yml).
 
 ## Setup
 
@@ -63,7 +63,7 @@ go test *.go
 
 **Login struct example**
 ```go
-type LoginAttempt struct { // Struct to store login attempts from syslog
+type LoginAttempt struct { // Struct to store login attempts from log file
 	Username  string `json:"username"`
 	Timestamp string `json:"timestamp"`
 	Success   string `json:"success"`
