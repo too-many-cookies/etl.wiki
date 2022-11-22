@@ -28,7 +28,7 @@ Oct 09 19:18:10 debian sshd[12345]: pam_unix(sshd:session): session opened for u
 
 Environment variables containing the database credentials and log file information must be passed to this container during the Docker Compose startup process as defined in `docker-compose.yml`.
 
-*Example*
+**Example**
 ```yml
   # Go container for ETL and nightly jobs
   etl:
@@ -45,8 +45,6 @@ Environment variables containing the database credentials and log file informati
       - db
 ```
 
-## Outline
-![image](https://user-images.githubusercontent.com/35783974/203211443-22d754ab-2c07-4435-b3db-da99b081cfdc.png)
 
 ## Testing
 
@@ -54,4 +52,16 @@ Automated tests are included in `main_test.go` for some functions.
 
 ```bash
 go test *.go
+```
+
+## Code Outline
+![image](https://user-images.githubusercontent.com/35783974/203211443-22d754ab-2c07-4435-b3db-da99b081cfdc.png)
+
+**Login struct example**
+```go
+type LoginAttempt struct { // Struct to store login attempts from syslog
+	Username  string `json:"username"`
+	Timestamp string `json:"timestamp"`
+	Success   string `json:"success"`
+}
 ```
