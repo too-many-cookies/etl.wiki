@@ -44,3 +44,14 @@ Environment variables containing the database credentials and log file informati
     depends_on:
       - db
 ```
+
+## Outline
+![image](https://user-images.githubusercontent.com/35783974/203211443-22d754ab-2c07-4435-b3db-da99b081cfdc.png)
+
+## Testing
+
+Automated tests are included in `main_test.go` for some functions. 
+
+```bash
+go test *.go
+```
